@@ -22,10 +22,33 @@ For example, a Rectangle node could either be created:
 node = new pmRectangleNodeShape(gl)
 or nodeFactory.createNode(pmNodeShapeFactory.SHAPE_RECTANGLE);
 Similar to edge/line/arrow.
-The pseudo-Code is:
-`  
-public void mousePressed(MouseEvent e) {  
+Therefore, in `init` procedure, create the factory and do initialization:
 
+
+`   
+
+        public void init(GLAutoDrawable drawable) {
+		programEdge = GLSLProgram.CompileProgram(edgeProgramSrc);
+        programNode = GLSLProgram.CompileProgram(nodeProgramSrc);
+
+        gshaderParam = new pmShaderParams(gl4, programEdge);
+        gshaderParamNode = new pmShaderParams(gl4, programNode);
+
+        edgeList = new ArrayList();
+        nodeList = new ArrayList();
+        nodeFactory = new pmNodeShapeFactory(gl4);
+        edgeFactory = new pmEdgeFactory(gl4);
+        NodeEdgeMap = new HashMap<>();}
+
+
+
+` 
+
+And when add new events are triggered, for example, use mousePress to trigger, then use factory to create objects.
+
+```
+
+public void mousePressed(MouseEvent e) {
 	if(e.createNodeTriggered){   
 		node = nodeFactory.createNode(NodeShape)  
 		node.setOrigin(Origin)  
@@ -37,6 +60,23 @@ public void mousePressed(MouseEvent e) {
 		edge = edgeFactory.creaeEdge(lineShape, lineCurveType,src,dest))
         edge.setColor(colorInfo)
         edgeList.add(edge)
-	}}  
-  
-`
+	}} 
+
+```
+In **display** procedure, simply use draw node and edge list to get the view:
+
+```
+
+
+    public void display(GLAutoDrawable drawable) {
+        gl4.glUseProgram(programEdge);
+        gl4.glClear(GL4.GL_DEPTH_BUFFER_BIT | GL4.GL_COLOR_BUFFER_BIT);
+        for (int i=0;i<numOfEdges;i++)
+            edgeFactory.drawEdge(edgeList.get(i),gshaderParam);
+       gl4.glUseProgram(programNode);
+        for (int j=0;j<numOfNodes;j++)
+            nodeFactory.drawNode(gl4, nodeList.get(j), gshaderParamNode, true);
+    }
+
+
+```
