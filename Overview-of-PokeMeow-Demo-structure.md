@@ -80,3 +80,5 @@ In **display** procedure, simply use draw node and edge list to get the view:
 
 
 ```
+
+You may want to read the source code referred in this page [drawNodeAndEdgeDemo](https://github.com/ZhangMenghe/PokeMeow-Renderer/blob/master/src/main/java/org/cytoscape/pokemeow/internal/SampleUsage/drawNodeAndEdgeDemo.java)
